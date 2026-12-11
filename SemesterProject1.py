@@ -118,22 +118,60 @@ enemyDict = {
 d20 = random.randint(1,20)
 d20_enemy = random.randint(1,20)
 
-partyInit = random.randint(1,20) + (partyDict["Gale"]["Init"])
-enemyInit = random.randint(1,20) + (enemyDict["Dragon"]["Init"])
-print("hero",partyInit,"enemy",enemyInit)
 
 
-if partyInit >= enemyInit:
-    print("Hero goes first")
-elif enemyInit > partyInit:
-    print("Enemy goes first")
+
+
+gale = partyDict["Gale"]
+dragon = enemyDict["Dragon"]
+
+galeInit = random.randint(1,20) + gale["Init"]
+dragonInit = random.randint(1,20) + dragon["Init"]
+
+print("Gale Initiative:", galeInit)
+print("Dragon Initiative:", dragonInit)
+
+if galeInit >= dragonInit:
+    turns = ["Gale", "Dragon"]
 else:
-    print("Hero goes first")
+    turns = ["Dragon", "Gale"]
 
+print(turns[0], "attacks first!")
+print()
 
+roundNum = 1
 
-partyAtk = (partyDict["Gale"]["AtkMod"]+(partyDict["Gale"]["Damage"]))
-partyAC = (partyDict["Gale"]["AC"])
-enemyAtk = (enemyDict["Dragon"]["AtkMod"]+(partyDict["Gale"]["Damage"]))
-enemyAC = (enemyDict["Dragon"]["AC"])
+while gale["HP"] > 0 and dragon["HP"] > 0:
+    print("Round", roundNum)
 
+    for name in turns:
+        if name == "Gale":
+            attacker = gale
+            target = dragon
+            damage = random.randint(1,10) + random.randint(1,10)
+        else:
+            attacker = dragon
+            target = gale
+            damage = random.randint(1,10) + random.randint(1,10) + random.randint(1,8) + 4
+
+        roll = random.randint(1,20)
+
+        if roll == 20:
+            damage = damage * 2
+            print(name, "gets a critical hit!")
+        elif roll == 1 or roll + attacker["AtkMod"] < target["AC"]:
+            damage = 0
+            print(name, "misses!")
+
+        target["HP"] = max(0, target["HP"] - damage)
+
+        print(name, "deals", damage, "damage")
+        print("Gale HP:", gale["HP"])
+        print("Dragon HP:", dragon["HP"])
+        print()
+
+        if target["HP"] <= 0:
+            print(name, "wins!")
+            break
+
+    roundNum += 1
