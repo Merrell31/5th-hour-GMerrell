@@ -162,6 +162,8 @@ while gale["HP"] > 0 and dragon["HP"] > 0:
         elif roll == 1 or roll + attacker["AtkMod"] < target["AC"]:
             damage = 0
             print(name, "misses!")
+        elif roll + attacker["AtkMod"] >= target["AC"]:
+            damage = damage
 
         target["HP"] = max(0, target["HP"] - damage)
 
